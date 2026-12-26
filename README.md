@@ -85,6 +85,13 @@ With `--format sarif` the findings show up in GitHub code scanning, on the line 
 - It does not consider attackers with admin rights, forged parent processes or programs hijacked in their own folder.
 - Folder permissions are the Windows and Linux defaults, not yours.
 
+## Related tools
+
+- [sigma-review](https://github.com/azimkhanrazdva/sigma-review): sigma-shift, sigma-holes and sigma-overlap together as a GitHub Action
+- [sigma-shift](https://github.com/azimkhanrazdva/sigma-shift): which events a changed Sigma rule no longer catches
+- [sigma-overlap](https://github.com/azimkhanrazdva/sigma-overlap): Sigma rules that are completely inside another rule
+- [fp-sieve](https://github.com/azimkhanrazdva/fp-sieve): exclusions for false alerts, tested against your closed alerts
+
 ## Кратко по-русски
 
 Инструмент находит в правилах Sigma исключения, под которые атакующий может подстроиться без прав администратора:
