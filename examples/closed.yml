@@ -1,0 +1,21 @@
+title: Office Program Starts a Shell
+id: 0c5f7c1e-8d3a-4f0e-9a51-6b1f0f6f2a02
+status: experimental
+description: The same rule with exclusions that need admin rights to be satisfied
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+    filter_main_updater:
+        CommandLine: 'cmd.exe /c "C:\Program Files\Contoso\ContosoUpdater.exe" /silent'
+    filter_main_addin:
+        ParentImage|startswith: 'C:\Program Files\Contoso\'
+    condition: selection and not 1 of filter_main_*
+level: high
